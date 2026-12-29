@@ -37,7 +37,8 @@ footer{border-top:1px solid;margin-top:26px;padding-top:8px;text-align:center}fo
 <section id="filas"><h2>En las filas</h2><div class="fil" id="fil"></div><p class="nota" id="rev" style="margin-top:8px"></p></section>
 <footer class="nota"><a href="https://trench-companion.com/warband/detail/600464">Ver la banda en Trench Companion</a><a href="./">Volver al periódico</a></footer>
 </main>
-<script src="datos.js"></script><script src="calculo.js"></script><script src="brigada.js"></script><script src="visor.js"></script>
+<script>/* Pide siempre los datos recientes: GitHub Pages guarda los archivos 10 minutos y podría mezclar versiones. */
+for(const a of["datos","calculo","brigada","visor"])document.write(`<script src="${a}.js?${Math.floor(Date.now()/6e4)}"><\/script>`)</script>
 <script>{
 const $=i=>document.getElementById(i),e=s=>String(s??"").replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";"),R=BRIGADA,B=Object.fromEntries(DATOS.bandas.map(b=>[b.id,b]));
 const fecha=s=>new Date(s+"T12:00:00").toLocaleDateString("es-ES",{day:"numeric",month:"long",year:"numeric"});

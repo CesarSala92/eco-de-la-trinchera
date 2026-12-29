@@ -109,7 +109,8 @@ tbody tr:first-child td:last-child{color:var(--r)}
 <div><h3>¿Dudas con las normas?</h3><p>Consulte las bases: partidas no jugadas, puntuación y desempates.</p><a class="enl" href="https://app.notion.com/p/cesarsala/CAMPA-A-TRENCH-CRUSADE-406a92a737bc80d9bbdafe2f583dff74">Leer las bases</a></div></div></section>
 </main>
 <footer class="nota" style="margin-top:28px;border-top:1px solid;padding-top:8px;text-align:center" id="pie"></footer></div>
-<script src="datos.js"></script><script src="calculo.js"></script><script src="brigada.js"></script><script src="visor.js"></script>
+<script>/* Pide siempre los datos recientes: GitHub Pages guarda los archivos 10 minutos y podría mezclar versiones. */
+for(const a of["datos","calculo","brigada","visor"])document.write(`<script src="${a}.js?${Math.floor(Date.now()/6e4)}"><\/script>`)</script>
 <script>{
 const D=DATOS,$=i=>document.getElementById(i),e=s=>String(s??"").replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
 const B=Object.fromEntries(D.bandas.map(b=>[b.id,b])),nom=x=>typeof x==="number"?x+".º":B[x].jugador,dia=s=>new Date(s+"T12:00:00");
