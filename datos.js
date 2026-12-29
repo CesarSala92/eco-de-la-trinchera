@@ -24,6 +24,7 @@ const DATOS = {
     { id:686407, jornada:2, fecha:"2026-12-18", escenario:"Caza de héroes", a:"litus", b:"victor", resultado:"A", verificada:false,
       pvA:24, pvB:18, bajasA:7, bajasB:1, gestasA:["Matar a sus líderes","Tirador certero"], gestasB:[],
       titular:"Siete bajas en la caza de héroes",
+      pieFoto:"Litus y Victor, en plena caza de héroes. Fotografía de nuestro corresponsal.",
       cronica:"Tras caer en la primera jornada, Litus se rehace a costa de la Brigada Roja: siete bajas causadas por una sola sufrida y dos gestas gloriosas. Un Heraldo de Belcebú asciende a élite, y la banda vuelve con 140 ducados, dos puntos de gloria y una bolsa de mapas y documentos." },
     { id:671700, jornada:1, fecha:"2026-12-11", escenario:"Conquistar la tierra de nadie", a:"litus", b:"marc", resultado:"B", verificada:true,
       pvA:20, pvB:22, bajasA:2, bajasB:3, gestasA:[], gestasB:["Señor de la guerra","Derramamiento de sangre","Valor suicida"],
