@@ -47,7 +47,7 @@ figure{margin-bottom:14px}.marco{border:1px solid;padding:4px}.marco img{display
 </style>
 <header class="cab"><h1><a href="#portada">El Eco de la Trinchera</a></h1><p>Diario de la campaña «Marca de Egara» de Trench Crusade</p>
 <div class="tira"><span id="ed"></span><span id="fe"></span><span>Precio: 5 ducados</span></div>
-<nav class="ir" aria-label="Secciones"><a href="#clasificacion">Clasificación</a><a href="#combates">Combates</a><a href="#cronicas">Crónicas</a><a href="#voces">Voces</a><a href="#esquelas">Esquelas</a><a href="#bandas">Bandas</a><a href="#calendario">Calendario</a><a href="#hemeroteca">Hemeroteca</a></nav></header>
+<nav class="ir" aria-label="Secciones"><a href="#clasificacion">Clasificación</a><a href="#combates">Combates</a><a href="#cronicas">Crónicas</a><a href="brigada.html">Brigada Roja</a><a href="#voces">Voces</a><a href="#esquelas">Esquelas</a><a href="#bandas">Bandas</a><a href="#calendario">Calendario</a><a href="#hemeroteca">Hemeroteca</a></nav></header>
 <div class="atras" id="atras" hidden></div>
 <main>
 <div class="port"><article><h2 id="pt"></h2><p class="ent" id="pe"></p><figure id="pf"></figure><div class="dos cr" id="pc"></div></article>
@@ -82,6 +82,9 @@ tbody tr:first-child td:last-child{color:var(--r)}
 .cro .d{text-align:center;font-style:italic;font-size:15px;margin:5px 0 8px}.mar{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center;border-block:1px solid;padding:7px 0;margin-bottom:9px;text-align:center}.mar b{font:900 30px/1 var(--h);font-variant-numeric:lining-nums}.cro ul{list-style:none;margin:8px 0 0;padding:0;font-size:16px}</style>
 <section id="cronicas"><h2>Crónicas del frente</h2><div class="cro" id="cro"></div></section>
 
+<style>.fol{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px;align-items:center;border-block:3px double var(--r);padding:20px 0}.fol h2{border:0;box-shadow:none;padding:0;margin:0 0 8px;color:var(--r);font-size:clamp(28px,4.4vw,46px);text-align:left}.fol .bot{justify-content:flex-start}@media(max-width:720px){.fol{grid-template-columns:minmax(0,1fr)}}</style>
+<section id="folletin"><div class="fol"><div class="marco"><img src="grabados/brigada.png" width="1500" height="860" alt="Grabado: Sandalphon, enorme, con campana y espadón, junto al teniente y su perro" loading="lazy"></div><div><p class="nota">Folletín de El Eco, por Victor (Val)</p><h2>Crónicas de la Brigada Roja</h2><p class="cr" id="folx"></p><div class="bot"><a href="brigada.html">Leer el folletín</a></div></div></div></section>
+
 <style>.voz{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:0 28px}.voz blockquote{margin:0;padding:16px 0;border-top:1px solid;font-size:22px;line-height:1.3;font-style:italic}.voz footer{font-size:16px;font-style:normal;margin-top:8px}
 .pide{border:3px double;padding:16px;text-align:center;margin-top:6px}.pide h3{font-size:22px;margin-bottom:6px}.bot{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:12px}.bot a{border:1px solid;padding:10px 16px;min-height:44px;text-decoration:none;font-weight:700}.bot a:hover{background:var(--k);color:var(--p)}</style>
 <section id="voces"><h2>Voces del frente</h2><div class="voz" id="voz"></div><div class="pide" id="pide"><h3>La redacción espera su palabra, comandante</h3><p>Elija su partida y mande una frase por WhatsApp. Saldrá en la próxima edición.</p><div class="bot" id="bot"></div></div></section>
@@ -105,21 +108,14 @@ tbody tr:first-child td:last-child{color:var(--r)}
 <div><h3>¿Dudas con las normas?</h3><p>Consulte las bases: partidas no jugadas, puntuación y desempates.</p><a class="enl" href="https://app.notion.com/p/cesarsala/CAMPA-A-TRENCH-CRUSADE-406a92a737bc80d9bbdafe2f583dff74">Leer las bases</a></div></div></section>
 </main>
 <footer class="nota" style="margin-top:28px;border-top:1px solid;padding-top:8px;text-align:center" id="pie"></footer></div>
-<script src="datos.js"></script>
+<script src="datos.js"></script><script src="calculo.js"></script><script src="brigada.js"></script>
 <script>{
 const D=DATOS,$=i=>document.getElementById(i),e=s=>String(s??"").replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
 const B=Object.fromEntries(D.bandas.map(b=>[b.id,b])),nom=x=>typeof x==="number"?x+".º":B[x].jugador,dia=s=>new Date(s+"T12:00:00");
 const f=(s,o)=>dia(s).toLocaleDateString("es-ES",o),larga=s=>f(s,{day:"numeric",month:"long",year:"numeric"}),corta=s=>f(s,{day:"numeric",month:"long"}),mini=s=>f(s,{day:"numeric",month:"short"}).replace(".","");
 const pl=(n,a,b)=>n+" "+(n===1?a:b),lista=a=>a.length<2?a.join(""):a.slice(0,-1).join(", ")+" y "+a.at(-1);
-const pts=(r,l)=>r==="E"?[10,"E"]:r==="np"+l?[5,"D"]:r===l||r==="np"+(l==="A"?"B":"A")?[15,"V"]:[7,"D"];
 const E=[...D.ediciones].sort((a,b)=>a.n-b.n),ULT=E.at(-1),FOTO={},EXT=["jpg","jpeg","png","webp"];
 const jugadas=h=>D.partidas.filter(g=>g.fecha<=h).sort((a,b)=>a.fecha.localeCompare(b.fecha)||a.id-b.id);
-function tabla(G){
-  const T=D.bandas.map(b=>({b,p:0,pj:0,V:0,E:0,D:0,dif:0,baj:0,ges:0})),t=Object.fromEntries(T.map(x=>[x.b.id,x]));
-  for(const g of G)for(const[l,o]of[["A","B"],["B","A"]]){const x=t[g[l.toLowerCase()]],[n,k]=pts(g.resultado,l);x.p+=n;x.pj++;x[k]++;x.dif+=(g["pv"+l]||0)-(g["pv"+o]||0);x.baj+=g["bajas"+l]||0;x.ges+=g["gestas"+l].length}
-  const dir=(x,y)=>G.reduce((s,g)=>{const a=pts(g.resultado,"A")[0],b=pts(g.resultado,"B")[0];return g.a===x&&g.b===y?s+b-a:g.a===y&&g.b===x?s+a-b:s},0);
-  return T.sort((x,y)=>y.p-x.p||dir(x.b.id,y.b.id)||y.dif-x.dif||y.pj-x.pj||x.b.jugador.localeCompare(y.b.jugador));
-}
 const acta=(G,j,m)=>G.find(g=>g.jornada===j&&m.includes(g.a)&&m.includes(g.b));
 /* foto de la partida si existe en fotos/<acta>.jpg; si no, no se muestra nada */
 function foto(id){return FOTO[id]??=new Promise(ok=>{let i=0;const im=new Image();im.onload=()=>ok(im.src);im.onerror=()=>++i<EXT.length?im.src=`fotos/${+id}.${EXT[i]}`:ok(null);im.src=`fotos/${+id}.${EXT[0]}`})}
@@ -165,8 +161,9 @@ function pinta(){
   $("jor").innerHTML=J(cal,ya&&ed.siguiente?"En curso, hasta el "+corta(ed.siguiente):"En curso")+J(sig,ya&&sig?.ini?`Del ${corta(sig.ini)} al ${corta(sig.fin)}`:"A continuación");
   /* crónicas */
   $("cronicas").hidden=!G.length;
-  $("cro").innerHTML=[...G].reverse().map(g=>{const gs=[[g.a,g.gestasA],[g.b,g.gestasB]].filter(z=>z[1].length),por=g.id===ed.partida;return`<article><h3>${e(g.titular)}</h3><p class="d">Jornada ${+g.jornada}, ${corta(g.fecha)}. ${e(g.escenario)}</p><figure class="foto" data-foto="${+g.id}" hidden></figure><div class="mar"><span>${e(nom(g.a))}</span><b>${+g.pvA}–${+g.pvB}</b><span>${e(nom(g.b))}</span></div><p class="cr">${por?"Crónica completa en portada.":e(g.cronica)}</p><ul><li>Bajas causadas: ${+g.bajasA} y ${+g.bajasB}</li>${gs.map(z=>`<li>Gestas de ${e(nom(z[0]))}: ${e(lista(z[1]).toLowerCase())}</li>`).join("")}</ul><a class="enl" href="https://trench-companion.com/games/${+g.id}">Ver el acta</a></article>`}).join("");
+  $("cro").innerHTML=[...G].reverse().map(g=>{const gs=[[g.a,g.gestasA],[g.b,g.gestasB]].filter(z=>z[1].length),por=g.id===ed.partida;return`<article><h3>${e(g.titular)}</h3><p class="d">Jornada ${+g.jornada}, ${corta(g.fecha)}. ${e(g.escenario)}</p><figure class="foto" data-foto="${+g.id}" hidden></figure><div class="mar"><span>${e(nom(g.a))}</span><b>${+g.pvA}–${+g.pvB}</b><span>${e(nom(g.b))}</span></div><p class="cr">${por?"Crónica completa en portada.":e(g.cronica)}</p><ul><li>Bajas causadas: ${+g.bajasA} y ${+g.bajasB}</li>${gs.map(z=>`<li>Gestas de ${e(nom(z[0]))}: ${e(lista(z[1]).toLowerCase())}</li>`).join("")}</ul><a class="enl" href="https://trench-companion.com/games/${+g.id}">Ver el acta</a>${BRIGADA.capitulos.filter(c=>c.partida===g.id).map(c=>`<br><a class="enl" href="brigada.html#capitulo-${+c.n}">Leer el relato de la Brigada Roja</a>`).join("")}</article>`}).join("");
   for(const x of document.querySelectorAll("[data-foto]"))if(+x.dataset.foto!==ed.partida)foto(x.dataset.foto).then(s=>{if(s){x.innerHTML=marco(s,"Foto de la partida");x.hidden=false}});
+  const cap=BRIGADA.capitulos.at(-1);$("folletin").hidden=!ya||!cap;if(cap){const t=cap.texto.split("\n")[0];$("folx").textContent=`Capítulo ${cap.n}. ${t.length>260?t.slice(0,260).replace(/\s\S*$/,"")+"…":t}`}
   /* voces */
   const V=D.voces.filter(v=>v.fecha<=ed.fecha);$("voces").hidden=!ya&&!V.length;$("pide").hidden=!ya;
   $("voz").innerHTML=V.slice().reverse().map(v=>{const g=D.partidas.find(g=>g.id===v.partida);return`<blockquote>«${e(v.texto)}»<footer>${e(nom(v.jugador))}${g?`, tras ${g.a===v.jugador?"jugar contra "+e(nom(g.b)):"jugar contra "+e(nom(g.a))}`:""}</footer></blockquote>`}).join("");

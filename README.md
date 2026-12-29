@@ -16,9 +16,11 @@ Si usas otro nombre, corrige la dirección de `og:image` en `index.html` para qu
 | Archivo | Qué es |
 | --- | --- |
 | `datos.js` | Todo el contenido. Es lo único que se toca para sacar una edición. Lleva las instrucciones dentro. |
+| `brigada.html` y `brigada.js` | Folletín «Crónicas de la Brigada Roja»: relatos de Val y estado de su banda. Los capítulos se añaden en `brigada.js`. |
+| `calculo.js` | Puntos y desempates, comunes a las dos páginas. |
 | `fotos/` | Fotos de las partidas, con el número del acta como nombre (`686407.jpg`). |
 | `index.html` | La página. Calcula clasificación, evolución, previas, partidas pendientes y cuadro de honor. |
-| `grabados/` | Ilustraciones de portada: `trinchera`, `canon`, `cementerio` y `tanque`. |
+| `grabados/` | Ilustraciones de portada: `trinchera`, `canon`, `cementerio`, `tanque` y `brigada`. |
 | `fuentes/` | Tipografías UnifrakturMaguntia, Playfair Display y Old Standard TT (licencia SIL OFL). |
 | `social.jpg` | Imagen de la vista previa al compartir el enlace. |
 
