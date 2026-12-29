@@ -5,7 +5,8 @@
 
    PARA UNA EDICIÓN NUEVA
    1. partidas: añade cada acta nueva. resultado: "A" | "B" | "E" (empate) | "npA" | "npB" (no se presentó). Puntos: 15 / 10 / 7 / 5.
-   2. ediciones: añade la nueva al final. No borres las anteriores: son la hemeroteca.
+   2. ediciones: UN NÚMERO POR PARTIDA, al final de la lista. Sin partida nueva no hay número nuevo. No borres los anteriores: son la hemeroteca.
+      actualidad: fecha de la última revisión, inicio de la jornada siguiente y avisos en vigor.
    3. bandas: actualiza ducados, gloria, tc (puntos que muestra Trench Companion) y élites.
    4. sucesos: solo élites. tipo: "muerte" (sale como esquela), "herida" o "ascenso".
    5. voces: frases reales de los jugadores. No se inventan.
@@ -52,11 +53,18 @@ const DATOS = {
   /* { partida:686407, jugador:"litus", fecha:"2026-12-29", texto:"…" } */
   voces: [],
 
+  /* Lo que está en vigor hoy. Se muestra en la última edición; se cambia sin necesidad de sacar un número nuevo. */
+  actualidad: {
+    fecha:"2026-12-29", siguiente:"2027-01-14",
+    avisos:[{t:"Se amplía la jornada 2",x:"Hay de plazo hasta el 14 de enero de 2027, día en que comienza la jornada 3."},{t:"Nuevas fechas",x:"A partir de la jornada 3, dos semanas por jornada. La campaña terminaría el 2 de junio."},{t:"Acta sin verificar",x:"Litus contra Victor, del 18 de diciembre, sigue pendiente de verificación en Trench Companion."}]
+  },
+
+  /* Un número por partida, más el núm. 1 de presentación. */
   ediciones: [
-    { n:1, fecha:"2026-11-02", jornada:1, umbral:700, grabado:"trinchera", retro:true,
+    { n:1, fecha:"2026-11-02", jornada:1, umbral:700, grabado:"trinchera", foto:"fotos/numero-1.jpg", retro:true,
       titular:"Comienza la campaña «Marca de Egara»",
       entradilla:"Seis comandantes, doce jornadas y una sola tierra de nadie.",
-      pie:"Vista de la tierra de nadie desde el parapeto.",
+      pie:"Tres combatientes montan guardia ante un cartel de reclutamiento. Fotografía de nuestro corresponsal.",
       texto:["Se abre hoy la primera de las doce jornadas. Las diez primeras son una liga a doble vuelta, todos contra todos; las dos últimas se emparejarán según la clasificación.","Concurren el Grial Negro, la Brigada Roja, el Sultanato, los Incursores Navales, los peregrinos de la Sagrada Aflicción y los Stoßtruppen prusianos. No hay premios: solo gloria y barro."],
       avisos:[{t:"Regístrese toda acta",x:"El seguimiento de la campaña se lleva en Trench Companion."}] },
     { n:2, fecha:"2026-11-08", jornada:1, umbral:700, grabado:"canon", partida:607255, retro:true,
@@ -75,13 +83,7 @@ const DATOS = {
       titular:"Litus vence a la Brigada Roja y toma el mando de la campaña",
       entradilla:"El Culto del Grial Negro se impone por 24 a 18 en la «Caza de héroes» y deja siete enemigos fuera de combate.",
       pie:"La artillería vuelve a tronar en la segunda jornada.",
-      avisos:[{t:"Acta sin verificar",x:"Litus contra Victor está pendiente de verificación en Trench Companion."}] },
-    { n:6, fecha:"2026-12-29", jornada:2, umbral:800, siguiente:"2027-01-14", grabado:"trinchera",
-      titular:"Guillem y Marc se juegan el liderato antes del 14 de enero",
-      entradilla:"La jornada 2 se alarga por las fiestas y Litus ya no depende de sí mismo.",
-      pie:"Calma tensa en el parapeto. Quedan dos combates por librar.",
-      texto:["Guillem y Marc llegan empatados a 15 puntos. Quien gane sumará 30 y será líder; si empatan, ambos se irán a 25 y también adelantarán a Litus, que ya ha jugado y espera con 22.","En el otro combate pendiente, Morzan se pondría con 25 si gana a Santi. Al prusiano, último con 7, una victoria lo dejaría en 22, a la altura de Litus."],
-      avisos:[{t:"Se amplía la jornada 2",x:"Hay de plazo hasta el 14 de enero de 2027, día en que comienza la jornada 3."},{t:"Nuevas fechas",x:"A partir de la jornada 3, dos semanas por jornada. La campaña terminaría el 2 de junio."},{t:"Acta sin verificar",x:"Litus contra Victor, del 18 de diciembre, sigue pendiente de verificación en Trench Companion."}] }
+      avisos:[] }
   ],
 
   calendario: [

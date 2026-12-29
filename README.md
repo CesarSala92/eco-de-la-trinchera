@@ -27,7 +27,9 @@ Si usas otro nombre, corrige la dirección de `og:image` en `index.html` para qu
 
 ## Edición nueva
 
-En `datos.js`: añade las actas nuevas a `partidas`, actualiza `bandas` y añade una entrada al final de `ediciones`. Las anteriores pasan solas a la hemeroteca.
+Hay **un número por partida**, más el núm. 1 de presentación. En `datos.js`: añade el acta a `partidas`, actualiza `bandas` y añade su número al final de `ediciones`. El anterior pasa solo a la hemeroteca.
+
+Plazos y avisos en vigor van en `actualidad`, y se cambian sin sacar número nuevo.
 
 Añade las frases de los jugadores en `voces` y las muertes de élites en `sucesos`, con `tipo:"muerte"`.
 

@@ -115,7 +115,7 @@ const D=DATOS,$=i=>document.getElementById(i),e=s=>String(s??"").replace(/[&<>"'
 const B=Object.fromEntries(D.bandas.map(b=>[b.id,b])),nom=x=>typeof x==="number"?x+".º":B[x].jugador,dia=s=>new Date(s+"T12:00:00");
 const f=(s,o)=>dia(s).toLocaleDateString("es-ES",o),larga=s=>f(s,{day:"numeric",month:"long",year:"numeric"}),corta=s=>f(s,{day:"numeric",month:"long"}),mini=s=>f(s,{day:"numeric",month:"short"}).replace(".","");
 const pl=(n,a,b)=>n+" "+(n===1?a:b),lista=a=>a.length<2?a.join(""):a.slice(0,-1).join(", ")+" y "+a.at(-1);
-const E=[...D.ediciones].sort((a,b)=>a.n-b.n),ULT=E.at(-1),FOTO={},EXT=["jpg","jpeg","png","webp"];
+const E=[...D.ediciones].sort((a,b)=>a.n-b.n),ULT={...E.at(-1),siguiente:D.actualidad.siguiente,avisos:D.actualidad.avisos,hasta:D.actualidad.fecha},FOTO={},EXT=["jpg","jpeg","png","webp"];
 const jugadas=h=>D.partidas.filter(g=>g.fecha<=h).sort((a,b)=>a.fecha.localeCompare(b.fecha)||a.id-b.id);
 const acta=(G,j,m)=>G.find(g=>g.jornada===j&&m.includes(g.a)&&m.includes(g.b));
 /* foto de la partida si existe en fotos/<acta>.jpg; si no, no se muestra nada */
@@ -123,7 +123,7 @@ function foto(id){return FOTO[id]??=new Promise(ok=>{let i=0;const im=new Image(
 const marco=(src,alt,pie)=>`<div class="marco"><img src="${e(src)}" alt="${e(alt)}"></div>${pie?`<figcaption>${e(pie)}</figcaption>`:""}`;
 let vez=0,dibuja=()=>{};
 function pinta(){
-  const m=/^#edicion-(\d+)$/.exec(location.hash),ed=m&&E.find(x=>x.n===+m[1])||ULT,ya=ed===ULT,G=jugadas(ed.fecha),T=tabla(G),turno=++vez;
+  const m=/^#edicion-(\d+)$/.exec(location.hash),pide=m&&E.find(x=>x.n===+m[1]),ed=pide&&pide.n!==ULT.n?pide:ULT,hoy=ed.hasta||ed.fecha,ya=ed.n===ULT.n,G=jugadas(ed.fecha),T=tabla(G),turno=++vez;
   $("ed").textContent="Edición núm. "+ed.n;$("fe").textContent=f(ed.fecha,{weekday:"long",day:"numeric",month:"long",year:"numeric"});
   $("atras").hidden=ya;$("atras").innerHTML=ya?"":`Número atrasado${ed.retro?", reconstruido a partir de las actas":""}. <a href="#portada">Leer la última edición</a>`;
   /* portada */
@@ -132,6 +132,7 @@ function pinta(){
   const txt=ed.texto||[gp.cronica,(T[0].p===T[1].p?`${T[0].b.jugador} y ${T[1].b.jugador} comparten la cabeza con ${T[0].p} puntos.`:`${T[0].b.jugador} encabeza la clasificación con ${T[0].p} puntos, seguido de ${T[1].b.jugador} con ${T[1].p}.`)+` En ${pl(G.length,"partida","partidas")} con acta se cuentan ya ${pl(bajas,"baja","bajas")} y ${pl(ges,"gesta gloriosa","gestas gloriosas")}.`];
   $("pc").innerHTML=txt.map((x,i)=>`<p${i?"":' class="capi"'}>${e(x)}</p>`).join("");
   $("pf").className="";$("pf").innerHTML=marco(`grabados/${ed.grabado}.png`,"Grabado: "+ed.pie,ed.pie+" Grabado de nuestro taller.");
+  if(ed.foto){$("pf").className="foto";$("pf").innerHTML=marco(ed.foto,"Fotografía de portada",ed.pie)}
   if(gp)foto(gp.id).then(s=>{if(s&&turno===vez){$("pf").className="foto";$("pf").innerHTML=marco(s,"Foto de la partida",gp.pieFoto||`${nom(gp.a)} contra ${nom(gp.b)}, el ${corta(gp.fecha)}. Fotografía de nuestro corresponsal.`)}});
   const cal=D.calendario.find(c=>c.j===ed.jornada),pen=cal.j<11?cal.m.filter(x=>!acta(G,cal.j,x)):[],h=new Date(),q=ya&&ed.siguiente?Math.round((dia(ed.siguiente)-new Date(h.getFullYear(),h.getMonth(),h.getDate(),12))/864e5):null;
   $("tele").innerHTML=`<h3>Jornada ${+ed.jornada} de ${+D.total}</h3>`+(q>0?`<b>${q}</b><p>${q===1?"día":"días"} para que empiece la jornada ${ed.jornada+1}, el ${corta(ed.siguiente)}</p>`:q!==null?`<p>El plazo terminó el ${corta(ed.siguiente)}. Próxima edición, en breve.</p>`:`<b>${3-pen.length}/3</b><p>partidas jugadas</p>`)+`<p>Umbral: ${+ed.umbral} ducados</p>`;
@@ -167,12 +168,12 @@ function pinta(){
   for(const x of document.querySelectorAll("[data-foto]"))if(+x.dataset.foto!==ed.partida)foto(x.dataset.foto).then(s=>{if(s){x.innerHTML=marco(s,"Foto de la partida");x.hidden=false}});
   const cap=BRIGADA.capitulos.at(-1);$("folletin").hidden=!ya||!cap;if(cap){const t=cap.texto.split("\n")[0];$("folx").textContent=`Capítulo ${cap.n}. ${t.length>260?t.slice(0,260).replace(/\s\S*$/,"")+"…":t}`}
   /* voces */
-  const V=D.voces.filter(v=>v.fecha<=ed.fecha);$("voces").hidden=!ya&&!V.length;$("pide").hidden=!ya;
+  const V=D.voces.filter(v=>v.fecha<=hoy);$("voces").hidden=!ya&&!V.length;$("pide").hidden=!ya;
   $("voz").innerHTML=V.slice().reverse().map(v=>{const g=D.partidas.find(g=>g.id===v.partida);return`<blockquote>«${e(v.texto)}»<footer>${e(nom(v.jugador))}${g?`, tras ${g.a===v.jugador?"jugar contra "+e(nom(g.b)):"jugar contra "+e(nom(g.a))}`:""}</footer></blockquote>`}).join("");
   $("bot").innerHTML=[...G].reverse().slice(0,6).map(g=>`<a href="https://wa.me/?text=${encodeURIComponent(`Para El Eco de la Trinchera, partida ${nom(g.a)} contra ${nom(g.b)} (acta ${g.id}): `)}">${e(nom(g.a))} – ${e(nom(g.b))}</a>`).join("");
   /* esquelas */
-  const Z=D.sucesos.filter(s=>s.fecha<=ed.fecha),mu=Z.filter(s=>s.tipo==="muerte");$("esquelas").hidden=!G.length;
-  $("esq").innerHTML=mu.length?mu.reverse().map(s=>`<div class="esq"><span aria-hidden="true">✝</span><h3>${e(s.nombre)}</h3><p>${e(B[s.banda].banda)}</p><p>Cayó el ${larga(s.fecha)}</p><p><i>${e(s.texto)}</i></p></div>`).join(""):`<div class="esq"><span aria-hidden="true">✝</span><h3>Sin élites que llorar</h3><p>Ningún élite ha muerto hasta el ${corta(ed.fecha)}. El enterrador aguarda.</p></div>`;
+  const Z=D.sucesos.filter(s=>s.fecha<=hoy),mu=Z.filter(s=>s.tipo==="muerte");$("esquelas").hidden=!G.length;
+  $("esq").innerHTML=mu.length?mu.reverse().map(s=>`<div class="esq"><span aria-hidden="true">✝</span><h3>${e(s.nombre)}</h3><p>${e(B[s.banda].banda)}</p><p>Cayó el ${larga(s.fecha)}</p><p><i>${e(s.texto)}</i></p></div>`).join(""):`<div class="esq"><span aria-hidden="true">✝</span><h3>Sin élites que llorar</h3><p>Ningún élite ha muerto hasta el ${corta(hoy)}. El enterrador aguarda.</p></div>`;
   $("par").innerHTML=Z.filter(s=>s.tipo!=="muerte").reverse().map(s=>`<div><p class="nota">${s.tipo==="ascenso"?"Ascenso":"Parte médico"}</p><h3>${e(s.nombre)}</h3><p>${e(B[s.banda].banda)}. ${e(s.texto)}</p></div>`).join("");
   /* bandas */
   const top=(k,fn,un,uv)=>{const m=Math.max(...T.map(fn));return`<div>${k}<b>${m}</b><p>${m===1?un:uv}</p><strong>${e(lista(T.filter(x=>fn(x)===m).map(x=>x.b.jugador)))}</strong></div>`};
@@ -185,9 +186,9 @@ function pinta(){
   $("wa").href="https://wa.me/?text="+encodeURIComponent(msj.join("\n"));
   /* calendario y hemeroteca */
   $("calendario").hidden=!ya;$("cal").innerHTML=D.calendario.map(c=>`<div${c.j===ed.jornada||c.j===ed.jornada+1?"":' class="sobra"'}><h3 class="${c===cal?"ya":""}">Jornada ${c.j}${c===cal?", en curso":c.j===12?", final":""}</h3><p class="nota">${c.ini?`${mini(c.ini)} – ${mini(c.fin)}`:c===cal&&ed.siguiente?"Hasta el "+corta(ed.siguiente):"Disputada"}</p>${c.m.map(x=>e(nom(x[0])+" – "+nom(x[1]))).join("<br>")}</div>`).join("");
-  $("hem").innerHTML=[...E].reverse().map(x=>`<a href="${x===ULT?"#portada":"#edicion-"+x.n}"${x===ed?' aria-current="page"':""}><i>El Eco de la Trinchera</i><b>${e(x.titular)}</b><img${x.partida?` data-mini="${+x.partida}"`:""} src="grabados/${e(x.grabado)}.png" alt="" loading="lazy" width="1500" height="860"><span>Núm. ${x.n}, ${larga(x.fecha)}</span></a>`).join("");
+  $("hem").innerHTML=[...E].reverse().map(x=>`<a href="${x.n===ULT.n?"#portada":"#edicion-"+x.n}"${x.n===ed.n?' aria-current="page"':""}><i>El Eco de la Trinchera</i><b>${e(x.titular)}</b><img${x.partida?` data-mini="${+x.partida}"`:""} ${x.foto?'class="bn" ':""}src="${e(x.foto||`grabados/${x.grabado}.png`)}" alt="" loading="lazy" width="1500" height="860"><span>Núm. ${x.n}, ${larga(x.fecha)}</span></a>`).join("");
   for(const x of document.querySelectorAll("[data-mini]"))foto(x.dataset.mini).then(s=>{if(s){x.src=s;x.className="bn"}});
-  $("pie").textContent=`Datos de Trench Companion a ${larga(ULT.fecha)}.`;
+  $("pie").textContent=`Datos de Trench Companion a ${larga(ULT.hasta)}.`;
 }
 const abre=(id,si=true)=>{$(id).classList.toggle("abierto",si);document.querySelector(`.mas[data-de="${id}"]`).style.display=si?"none":""};
 for(const b of document.querySelectorAll(".mas"))b.onclick=()=>abre(b.dataset.de);
