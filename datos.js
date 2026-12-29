@@ -37,6 +37,7 @@ const DATOS = {
     { id:607255, jornada:1, fecha:"2026-11-08", escenario:"Escenario personalizado", a:"santi", b:"guillem", resultado:"B", verificada:true,
       pvA:1, pvB:18, bajasA:1, bajasB:1, gestasA:["Sobrevivir para contarlo"], gestasB:["Buena caza","Victorioso"],
       titular:"Los herejes arrollan a los prusianos",
+      pieFoto:"El campo de batalla de Santi y Guillem. Fotografía de nuestro corresponsal.",
       cronica:"Guillem abre la campaña con un rotundo 18 a 1 sobre los prusianos de Santi. La sangre, en cambio, se repartió por igual: una baja causada por cada banda." }
   ],
   sucesos: [
