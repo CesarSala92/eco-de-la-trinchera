@@ -29,6 +29,7 @@ const DATOS = {
     { id:671700, jornada:1, fecha:"2026-12-11", escenario:"Conquistar la tierra de nadie", a:"litus", b:"marc", resultado:"B", verificada:true,
       pvA:20, pvB:22, bajasA:2, bajasB:3, gestasA:[], gestasB:["Señor de la guerra","Derramamiento de sangre","Valor suicida"],
       titular:"El Sultanato gana por dos puntos",
+      pieFoto:"El campo de batalla de Litus y Marc. Fotografía de nuestro corresponsal.",
       cronica:"Victoria muy ajustada de Marc, que firma tres gestas gloriosas, más que nadie en una sola partida. Litus pierde un Siervo del Grial y se consuela con 80 ducados hallados en una casa en ruinas." },
     { id:665722, jornada:1, fecha:"2026-12-08", escenario:"Conquistar la tierra de nadie", a:"morzan", b:"victor", resultado:"E", verificada:true,
       pvA:16, pvB:16, bajasA:2, bajasB:2, gestasA:["Derramamiento de sangre","Valor suicida"], gestasB:[],
