@@ -31,7 +31,7 @@ footer{border-top:1px solid;margin-top:26px;padding-top:8px;text-align:center}fo
 </style></head><body>
 <header class="cab"><a href="./">Volver a El Eco de la Trinchera</a><h1>Crónicas de la Brigada Roja</h1><p>Folletín de guerra, por Val</p></header>
 <main class="hoja">
-<div class="arr"><figure><div class="marco"><img src="grabados/brigada.png" width="1500" height="860" alt="Grabado: Sandalphon, enorme, con campana y espadón, junto al teniente y su perro"></div><figcaption>Sandalphon, el Teniente Dreziel y Tocino esperan el alba. Grabado de nuestro taller.</figcaption></figure>
+<div class="arr"><figure class="foto" style="margin:0"><div class="marco"><img src="fotos/brigada.jpg" width="1500" height="860" alt="Miniatura de la Brigada Roja: soldado con casco y ametralladora al hombro, junto a una cruz con un cuervo"></div><figcaption>Un soldado de la Brigada Roja vela ante una tumba. Miniatura de Val.</figcaption></figure>
 <aside class="est"><h2>Estado de la Brigada</h2><dl id="dl"></dl><p id="parte"></p></aside></div>
 <section id="relatos"><h2>Los relatos</h2><nav class="ind" id="ind" aria-label="Capítulos"></nav><div id="caps"></div></section>
 <section id="filas"><h2>En las filas</h2><div class="fil" id="fil"></div><p class="nota" id="rev" style="margin-top:8px"></p></section>
@@ -50,7 +50,7 @@ $("parte").textContent=R.parte;
 const C=[...R.capitulos].sort((a,b)=>a.n-b.n);
 $("ind").innerHTML=mias.map(g=>{const c=C.find(c=>c.partida===g.id);return c?`<a href="#capitulo-${+c.n}">Capítulo ${+c.n}: contra ${e(riv(g).jugador)}</a>`:`<span>Contra ${e(riv(g).jugador)}: relato pendiente</span>`}).join("");
 $("caps").innerHTML=C.map(c=>{const g=mias.find(g=>g.id===c.partida),m=mar(g);return`<article class="cap" id="capitulo-${+c.n}"><header><p class="nota">Capítulo ${+c.n}</p><h3>${e(c.titulo||"Contra "+riv(g).banda)}</h3><p class="nota">Jornada ${+g.jornada}, ${fecha(g.fecha)}. ${res(g)}, ${+m[0]}–${+m[1]} frente a ${e(riv(g).jugador)}</p></header><figure class="foto" hidden><div class="marco"><img src="fotos/${+c.partida}.jpg" alt="Foto de la partida"></div>${g.pieFoto?`<figcaption>${e(g.pieFoto)}</figcaption>`:""}</figure><div class="t">${c.texto.split("\n").filter(Boolean).map(p=>`<p>${e(p)}</p>`).join("")}</div><p class="fin" aria-hidden="true">✝</p></article>`}).join("");
-for(const m of document.querySelectorAll(".foto img")){const v=()=>m.closest("figure").hidden=false;m.complete&&m.naturalWidth?v():m.onload=v}
+for(const m of document.querySelectorAll(".cap .foto img")){const v=()=>m.closest("figure").hidden=false;m.complete&&m.naturalWidth?v():m.onload=v}
 $("fil").innerHTML=R.filas.map(f=>`<div><p class="nota">${f.elite?"Élite":"Tropa"}</p><h3>${e(f.nombre||f.rol)}</h3>${f.nombre?`<p><i>${e(f.rol)}</i></p>`:""}<p>${e(f.equipo)}</p><p class="e">${e(f.estado)}</p></div>`).join("");
 $("rev").textContent=`Lista revisada en Trench Companion el ${fecha(R.revision)}.`;
 if(location.hash)document.getElementById(location.hash.slice(1))?.scrollIntoView();
