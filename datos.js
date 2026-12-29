@@ -32,6 +32,7 @@ const DATOS = {
     { id:665722, jornada:1, fecha:"2026-12-08", escenario:"Conquistar la tierra de nadie", a:"morzan", b:"victor", resultado:"E", verificada:true,
       pvA:16, pvB:16, bajasA:2, bajasB:2, gestasA:["Derramamiento de sangre","Valor suicida"], gestasB:[],
       titular:"Tablas entre peregrinos y rojos",
+      pieFoto:"El campo de batalla de Morzan y Victor. Fotografía de nuestro corresponsal.",
       cronica:"Dieciséis puntos y dos bajas causadas por cada bando. Morzan suma dos gestas y 100 ducados, pero entierra a su Prisionero Eclesiástico. El Teniente de Victor cayó en combate y se ha recuperado por completo; un superviviente se une a su brigada." },
     { id:607255, jornada:1, fecha:"2026-11-08", escenario:"Escenario personalizado", a:"santi", b:"guillem", resultado:"B", verificada:true,
       pvA:1, pvB:18, bajasA:1, bajasB:1, gestasA:["Sobrevivir para contarlo"], gestasB:["Buena caza","Victorioso"],
