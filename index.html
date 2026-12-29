@@ -21,6 +21,8 @@ h1,h2,h3,p,figure{margin:0}h2,h3{font-family:var(--h);font-weight:900;line-heigh
 h2{font-size:27px;text-align:center;border-block:1px solid;padding:7px 0 9px;margin-bottom:14px;box-shadow:0 -4px 0 var(--p),0 -7px 0 var(--k)}
 a{color:inherit;text-underline-offset:3px}:focus-visible{outline:3px solid var(--r);outline-offset:2px}
 section{margin-top:34px}.nota{font-size:15px;font-style:italic;color:var(--s)}.cr{text-align:justify;hyphens:auto}[hidden]{display:none!important}
+.comp{text-align:center;margin-top:16px}.comp a{display:inline-block;border:1px solid;padding:11px 18px;font-weight:700;text-decoration:none}.comp a:hover{background:var(--k);color:var(--p)}
+.mas{display:none}@media(max-width:720px){.pleg:not(.abierto)>.sobra,.pleg:not(.abierto).todo{display:none}.mas{display:block;width:100%;border:1px solid;background:none;color:inherit;font:700 17px Texto,Georgia,serif;padding:12px;min-height:48px;cursor:pointer}}
 .enl{display:inline-block;padding:9px 0;font-size:16px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head><body><div class="hoja">
@@ -49,7 +51,7 @@ figure{margin-bottom:14px}.marco{border:1px solid;padding:4px}.marco img{display
 <nav class="ir" aria-label="Secciones"><a href="#clasificacion">Clasificación</a><a href="#combates">Combates</a><a href="#cronicas">Crónicas</a><a href="brigada.html">Brigada Roja</a><a href="#voces">Voces</a><a href="#esquelas">Esquelas</a><a href="#bandas">Bandas</a><a href="#calendario">Calendario</a><a href="#hemeroteca">Hemeroteca</a></nav></header>
 <div class="atras" id="atras" hidden></div>
 <main>
-<div class="port"><article><h2 id="pt"></h2><p class="ent" id="pe"></p><figure id="pf"></figure><div class="dos cr" id="pc"></div></article>
+<div class="port"><article><h2 id="pt"></h2><p class="ent" id="pe"></p><figure id="pf"></figure><div class="dos cr" id="pc"></div><p class="comp"><a id="wa" href="#portada">Compartir por WhatsApp</a></p></article>
 <aside class="lado"><div class="tele" id="tele"></div><div class="av"><h3>Avisos del alto mando</h3><div id="avi"></div></div></aside></div>
 
 <style>
@@ -79,7 +81,7 @@ tbody tr:first-child td:last-child{color:var(--r)}
 
 <style>.cro{columns:3 290px;column-gap:28px;column-rule:1px solid}.cro article{break-inside:avoid;padding-bottom:12px;margin-bottom:16px;border-bottom:1px solid}.cro h3{font-size:25px;text-align:center}
 .cro .d{text-align:center;font-style:italic;font-size:15px;margin:5px 0 8px}.mar{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center;border-block:1px solid;padding:7px 0;margin-bottom:9px;text-align:center}.mar b{font:900 30px/1 var(--h);font-variant-numeric:lining-nums}.cro ul{list-style:none;margin:8px 0 0;padding:0;font-size:16px}</style>
-<section id="cronicas"><h2>Crónicas del frente</h2><div class="cro" id="cro"></div></section>
+<section id="cronicas"><h2>Crónicas del frente</h2><div class="cro pleg" id="cro"></div><button type="button" class="mas" data-de="cro" id="mcro"></button></section>
 
 <style>.fol{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px;align-items:center;border-block:3px double var(--r);padding:20px 0}.fol h2{border:0;box-shadow:none;padding:0;margin:0 0 8px;color:var(--r);font-size:clamp(28px,4.4vw,46px);text-align:left}.fol .bot{justify-content:flex-start}@media(max-width:720px){.fol{grid-template-columns:minmax(0,1fr)}}</style>
 <section id="folletin"><div class="fol"><div class="marco"><img src="grabados/brigada.png" width="1500" height="860" alt="Grabado: Sandalphon, enorme, con campana y espadón, junto al teniente y su perro" loading="lazy"></div><div><p class="nota">Folletín de El Eco, por Victor (Val)</p><h2>Crónicas de la Brigada Roja</h2><p class="cr" id="folx"></p><div class="bot"><a href="brigada.html">Leer el folletín</a></div></div></div></section>
@@ -94,20 +96,20 @@ tbody tr:first-child td:last-child{color:var(--r)}
 
 <style>.hon{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px;margin-bottom:24px}.hon div{border:3px double;padding:12px;text-align:center}.hon b{display:block;font:900 46px/1 var(--h);font-variant-numeric:lining-nums}.hon strong{font-size:19px}
 .ban{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:0 28px;align-items:start}.ban>div{border-top:1px solid;padding:11px 0}.ban h3{font-size:21px}.ban p,.ban li{font-size:16px}summary{cursor:pointer;padding:10px 0;font-weight:700;font-size:16px}.ban ul{margin:0 0 8px;padding-left:18px}</style>
-<section id="bandas"><h2>Cuadro de honor y revista de tropas</h2><div class="hon" id="hon"></div><div class="ban" id="ban"></div></section>
+<section id="bandas"><h2>Cuadro de honor y revista de tropas</h2><div class="hon" id="hon"></div><button type="button" class="mas" data-de="ban">Ver las seis bandas</button><div class="ban pleg todo" id="ban"></div></section>
 
 <style>.cal{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:0 26px}.cal div{border-top:1px solid;padding:10px 0;font-size:17px}.cal h3{font-size:19px}.cal .ya{color:var(--r)}
-.hem{display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:18px}.hem a{display:block;border:1px solid;padding:10px 10px 12px;text-decoration:none;text-align:center;background:#e8e5da;box-shadow:3px 3px 0 #1b191744}.hem a:hover{background:#f1efe7}.hem a[aria-current]{outline:3px solid var(--r)}
+.hem{display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:18px}@media(max-width:720px){.hem{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 4px 10px;margin-inline:-4px}.hem a{flex:0 0 190px;scroll-snap-align:start}}.hem a{display:block;border:1px solid;padding:10px 10px 12px;text-decoration:none;text-align:center;background:#e8e5da;box-shadow:3px 3px 0 #1b191744}.hem a:hover{background:#f1efe7}.hem a[aria-current]{outline:3px solid var(--r)}
 .hem i{display:block;font:400 17px/1 Titulo,serif;border-bottom:3px double;padding-bottom:6px;margin-bottom:8px}.hem b{display:block;font:900 17px/1.12 var(--h);margin-bottom:8px}.hem img{width:100%;height:auto;display:block;margin-bottom:6px}.hem img.bn{aspect-ratio:1500/860;object-fit:cover;filter:grayscale(1) contrast(1.05) sepia(.2)}.hem span{font-size:15px}
 .anu{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin-top:30px}.anu div{border:4px double;padding:16px;text-align:center}.anu h3{font-size:25px;margin-bottom:6px}.anu a{font-weight:700}</style>
-<section id="calendario"><h2>Las doce jornadas</h2><div class="cal" id="cal"></div>
+<section id="calendario"><h2>Las doce jornadas</h2><div class="cal pleg" id="cal"></div><button type="button" class="mas" data-de="cal">Ver las doce jornadas</button>
 <p class="nota" style="margin-top:8px">Las jornadas 11 y 12 se emparejan según la clasificación. Si en la 12 se repite un cruce de la 11, se baja un puesto.</p></section>
 <section id="hemeroteca"><h2>Hemeroteca</h2><div class="hem" id="hem"></div>
 <div class="anu"><div><h3>Suba usted su acta</h3><p>Acta que no se registra, victoria que no luce. Resultados y bandas al día en Trench Companion.</p><a class="enl" href="https://trench-companion.com/campaigns/594681">Ver la campaña</a></div>
 <div><h3>¿Dudas con las normas?</h3><p>Consulte las bases: partidas no jugadas, puntuación y desempates.</p><a class="enl" href="https://app.notion.com/p/cesarsala/CAMPA-A-TRENCH-CRUSADE-406a92a737bc80d9bbdafe2f583dff74">Leer las bases</a></div></div></section>
 </main>
 <footer class="nota" style="margin-top:28px;border-top:1px solid;padding-top:8px;text-align:center" id="pie"></footer></div>
-<script src="datos.js"></script><script src="calculo.js"></script><script src="brigada.js"></script>
+<script src="datos.js"></script><script src="calculo.js"></script><script src="brigada.js"></script><script src="visor.js"></script>
 <script>{
 const D=DATOS,$=i=>document.getElementById(i),e=s=>String(s??"").replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
 const B=Object.fromEntries(D.bandas.map(b=>[b.id,b])),nom=x=>typeof x==="number"?x+".º":B[x].jugador,dia=s=>new Date(s+"T12:00:00");
@@ -142,7 +144,7 @@ function pinta(){
   const dis=ya?T.filter(x=>x.b.tc!==x.p):[];$("tcn").textContent=dis.length?"Puntos calculados con las actas; Trench Companion aún muestra "+lista(dis.map(x=>`${x.b.tc} a ${x.b.jugador}`))+".":"";
   /* evolución */
   dibuja=()=>{const svg=$("evo"),H=330,N=D.bandas.length,A=$("evs").clientWidth;if(!A||!fechas.length)return;
-    const der=96,iz=22,W=Math.max(A,iz+der+fechas.length*62),X=i=>fechas.length<2?iz+(W-iz-der)/2:iz+i*(W-iz-der)/(fechas.length-1),Y=r=>24+r*(H-66)/(N-1);svg.style.width=W+"px";svg.setAttribute("viewBox",`0 0 ${W} ${H}`);
+    const der=96,iz=22,W=Math.max(A,iz+der+fechas.length*58),X=i=>fechas.length<2?iz+(W-iz-der)/2:iz+i*(W-iz-der)/(fechas.length-1),Y=r=>24+r*(H-66)/(N-1);svg.style.width=W+"px";svg.setAttribute("viewBox",`0 0 ${W} ${H}`);
     const S=fechas.map(d=>tabla(G.filter(g=>g.fecha<=d))),lid=T[0].b.id,dash=["","9 4","2 4","14 4 2 4","5 3","1 3"];
     let o=fechas.map((d,i)=>`<line x1="${X(i)}" x2="${X(i)}" y1="10" y2="${H-32}" stroke="#1b1917" stroke-opacity=".18"/><text x="${X(i)}" y="${H-10}" font-size="15" text-anchor="middle">${e(mini(d))}</text>`).join("");
     const orden=[...D.bandas].sort((a,b)=>(a.id===lid)-(b.id===lid));let nod="";
@@ -160,7 +162,8 @@ function pinta(){
   $("jor").innerHTML=J(cal,ya&&ed.siguiente?"En curso, hasta el "+corta(ed.siguiente):"En curso")+J(sig,ya&&sig?.ini?`Del ${corta(sig.ini)} al ${corta(sig.fin)}`:"A continuación");
   /* crónicas */
   $("cronicas").hidden=!G.length;
-  $("cro").innerHTML=[...G].reverse().map(g=>{const gs=[[g.a,g.gestasA],[g.b,g.gestasB]].filter(z=>z[1].length),por=g.id===ed.partida;return`<article><h3>${e(g.titular)}</h3><p class="d">Jornada ${+g.jornada}, ${corta(g.fecha)}. ${e(g.escenario)}</p><figure class="foto" data-foto="${+g.id}" hidden></figure><div class="mar"><span>${e(nom(g.a))}</span><b>${+g.pvA}–${+g.pvB}</b><span>${e(nom(g.b))}</span></div><p class="cr">${por?"Crónica completa en portada.":e(g.cronica)}</p><ul><li>Bajas causadas: ${+g.bajasA} y ${+g.bajasB}</li>${gs.map(z=>`<li>Gestas de ${e(nom(z[0]))}: ${e(lista(z[1]).toLowerCase())}</li>`).join("")}</ul><a class="enl" href="https://trench-companion.com/games/${+g.id}">Ver el acta</a>${BRIGADA.capitulos.filter(c=>c.partida===g.id).map(c=>`<br><a class="enl" href="brigada.html#capitulo-${+c.n}">Leer el relato de la Brigada Roja</a>`).join("")}</article>`}).join("");
+  $("cro").innerHTML=[...G].reverse().map((g,ix)=>{const gs=[[g.a,g.gestasA],[g.b,g.gestasB]].filter(z=>z[1].length),por=g.id===ed.partida;return`<article${ix?' class="sobra"':""}><h3>${e(g.titular)}</h3><p class="d">Jornada ${+g.jornada}, ${corta(g.fecha)}. ${e(g.escenario)}</p><figure class="foto" data-foto="${+g.id}" hidden></figure><div class="mar"><span>${e(nom(g.a))}</span><b>${+g.pvA}–${+g.pvB}</b><span>${e(nom(g.b))}</span></div><p class="cr">${por?"Crónica completa en portada.":e(g.cronica)}</p><ul><li>Bajas causadas: ${+g.bajasA} y ${+g.bajasB}</li>${gs.map(z=>`<li>Gestas de ${e(nom(z[0]))}: ${e(lista(z[1]).toLowerCase())}</li>`).join("")}</ul><a class="enl" href="https://trench-companion.com/games/${+g.id}">Ver el acta</a>${BRIGADA.capitulos.filter(c=>c.partida===g.id).map(c=>`<br><a class="enl" href="brigada.html#capitulo-${+c.n}">Leer el relato de la Brigada Roja</a>`).join("")}</article>`}).join("");
+  $("mcro").hidden=G.length<2;$("mcro").textContent=G.length===2?"Ver la crónica anterior":`Ver las ${G.length-1} crónicas anteriores`;for(const x of document.querySelectorAll("[data-foto]"))x.dataset.pie=D.partidas.find(g=>g.id===+x.dataset.foto).pieFoto||"";
   for(const x of document.querySelectorAll("[data-foto]"))if(+x.dataset.foto!==ed.partida)foto(x.dataset.foto).then(s=>{if(s){x.innerHTML=marco(s,"Foto de la partida");x.hidden=false}});
   const cap=BRIGADA.capitulos.at(-1);$("folletin").hidden=!ya||!cap;if(cap){const t=cap.texto.split("\n")[0];$("folx").textContent=`Capítulo ${cap.n}. ${t.length>260?t.slice(0,260).replace(/\s\S*$/,"")+"…":t}`}
   /* voces */
@@ -177,12 +180,17 @@ function pinta(){
   $("ban").innerHTML=T.map(({b,ges,baj})=>{const mias=G.filter(g=>g.a===b.id||g.b===b.id).reverse(),prox=D.calendario.filter(c=>c.j<11&&c.j>=ed.jornada).flatMap(c=>c.m.filter(x=>x.includes(b.id)&&!acta(G,c.j,x)).map(x=>[c.j,x.find(y=>y!==b.id)])).slice(0,3);
     return`<div><h3>${e(b.banda)}</h3><p><i>${e(b.faccion)}</i></p><p>Al mando: ${e(b.jugador)}${b.nick&&b.nick!==b.jugador?` (${e(b.nick)})`:""}</p><p>${ya?`${pl(+b.ducados,"ducado","ducados")}, ${pl(+b.gloria,"punto de gloria","puntos de gloria")}, `:""}${pl(ges,"gesta","gestas")}, ${pl(baj,"baja causada","bajas causadas")}</p>
     <details><summary>Partidas, élites y próximos rivales</summary>${mias.length?`<p>Partidas</p><ul>${mias.map(g=>{const l=g.a===b.id?"A":"B",o=l==="A"?"B":"A";return`<li>${({V:"Victoria",E:"Empate",D:"Derrota"})[pts(g.resultado,l)[1]]} ${+g["pv"+l]}–${+g["pv"+o]} contra ${e(nom(l==="A"?g.b:g.a))}</li>`}).join("")}</ul>`:""}${ya?`<p>Élites</p><ul>${b.elites.map(x=>`<li>${e(x)}</li>`).join("")}</ul>`:""}<p>Próximos rivales</p><ul>${prox.map(x=>`<li>Jornada ${x[0]}: ${e(nom(x[1]))}</li>`).join("")}</ul></details><a class="enl" href="https://trench-companion.com/warband/detail/${+b.url}">Ver la banda</a></div>`}).join("");
+  const url=location.origin+location.pathname+(ya?"":"#edicion-"+ed.n),msj=[`*El Eco de la Trinchera*, núm. ${ed.n}`,`*${ed.titular}*`,ed.entradilla];
+  if(G.length)msj.push("","*Clasificación*",...T.map((x,i)=>`${i+1}. ${x.b.jugador}: ${x.p}`));if(pen.length)msj.push("",`*Por jugar*${ya&&ed.siguiente?`, antes del ${corta(ed.siguiente)}`:""}`,...pen.map(x=>`${nom(x[0])} contra ${nom(x[1])}`));msj.push("",url);
+  $("wa").href="https://wa.me/?text="+encodeURIComponent(msj.join("\n"));
   /* calendario y hemeroteca */
-  $("calendario").hidden=!ya;$("cal").innerHTML=D.calendario.map(c=>`<div><h3 class="${c===cal?"ya":""}">Jornada ${c.j}${c===cal?", en curso":c.j===12?", final":""}</h3><p class="nota">${c.ini?`${mini(c.ini)} – ${mini(c.fin)}`:c===cal&&ed.siguiente?"Hasta el "+corta(ed.siguiente):"Disputada"}</p>${c.m.map(x=>e(nom(x[0])+" – "+nom(x[1]))).join("<br>")}</div>`).join("");
+  $("calendario").hidden=!ya;$("cal").innerHTML=D.calendario.map(c=>`<div${c.j===ed.jornada||c.j===ed.jornada+1?"":' class="sobra"'}><h3 class="${c===cal?"ya":""}">Jornada ${c.j}${c===cal?", en curso":c.j===12?", final":""}</h3><p class="nota">${c.ini?`${mini(c.ini)} – ${mini(c.fin)}`:c===cal&&ed.siguiente?"Hasta el "+corta(ed.siguiente):"Disputada"}</p>${c.m.map(x=>e(nom(x[0])+" – "+nom(x[1]))).join("<br>")}</div>`).join("");
   $("hem").innerHTML=[...E].reverse().map(x=>`<a href="${x===ULT?"#portada":"#edicion-"+x.n}"${x===ed?' aria-current="page"':""}><i>El Eco de la Trinchera</i><b>${e(x.titular)}</b><img${x.partida?` data-mini="${+x.partida}"`:""} src="grabados/${e(x.grabado)}.png" alt="" loading="lazy" width="1500" height="860"><span>Núm. ${x.n}, ${larga(x.fecha)}</span></a>`).join("");
   for(const x of document.querySelectorAll("[data-mini]"))foto(x.dataset.mini).then(s=>{if(s){x.src=s;x.className="bn"}});
   $("pie").textContent=`Datos de Trench Companion a ${larga(ULT.fecha)}.`;
 }
+const abre=(id,si=true)=>{$(id).classList.toggle("abierto",si);document.querySelector(`.mas[data-de="${id}"]`).style.display=si?"none":""};
+for(const b of document.querySelectorAll(".mas"))b.onclick=()=>abre(b.dataset.de);
 let vista;const ruta=()=>{const m=/^#edicion-\d+$/.exec(location.hash),v=m?m[0]:"";if(location.hash==="#portada"||m||vista===undefined){if(v!==vista){vista=v;pinta()}if(m||location.hash==="#portada")scrollTo(0,0)}else if(!m&&vista===undefined){vista="";pinta()}};
 addEventListener("hashchange",ruta);ruta();if(location.hash&&!/^#(edicion|portada)/.test(location.hash))document.getElementById(location.hash.slice(1))?.scrollIntoView();
 const ro=new ResizeObserver(()=>dibuja());ro.observe($("evs"));
