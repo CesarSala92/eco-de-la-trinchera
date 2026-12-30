@@ -16,12 +16,16 @@ const DATOS = {
   bandas: [
     { id:"litus",  jugador:"Litus",  nick:"Litus", banda:"La pestilencia de Litus", faccion:"Culto del Grial Negro", ducados:728, gloria:2, tc:22, url:594886, elites:["Señor de los Tumores", "Caballero de la Plaga", "Heraldo de Belcebú"] },
     { id:"victor", jugador:"Victor", nick:"Val", banda:"La Brigada Roja Válfica", faccion:"La Brigada Roja", ducados:789, gloria:0, tc:10, url:600464, elites:["Teniente", "Comulgante Carmesí", "Sacerdote Francotirador", "Clérigo de Trinchera"] },
-    { id:"guillem", jugador:"Guillem", nick:"SenyorWookie", banda:"Anti Jesus", faccion:"Incursores Navales Herejes", ducados:700, gloria:0, tc:15, url:478429, elites:["Capitán Hereje", "Corista Ahogado", "Incursor Hereje", "Incursor Hereje"] },
+    { id:"guillem", jugador:"Guillem", nick:"SenyorWookie", banda:"Anti Jesus", faccion:"Incursores Navales Herejes", ducados:799, gloria:0, tc:15, url:478429, elites:["Capitán Hereje", "Corista Ahogado", "Incursor Hereje", "Incursor Hereje"] },
     { id:"marc",   jugador:"Marc",   nick:"Mark_Chambers22", banda:"Por la gloria de La Marca", faccion:"Sultanato del Muro de Hierro", ducados:698, gloria:0, tc:0, url:595865, elites:["Capitán Yüzbaşı", "Asesino del Sultanato"] },
-    { id:"morzan", jugador:"Morzan", nick:"", banda:"El peregrinaje de San Cucufate", faccion:"Procesión de la Sagrada Aflicción", ducados:758, gloria:2, tc:10, url:594691, elites:["Llados El Profeta", "Bruno Ojo Vago"] },
-    { id:"santi",  jugador:"Santi", nick:"LordSalas", banda:"Spearhead of God 16", faccion:"Stoßtruppen del Estado Libre de Prusia", ducados:800, gloria:0, tc:7, url:473688, elites:["Federica Goldilocks", "Rasputín", "Sir Ausbich", "Gabriel"] }
+    { id:"morzan", jugador:"Morzan", nick:"", banda:"El peregrinaje de San Cucufate", faccion:"Procesión de la Sagrada Aflicción", ducados:704, gloria:2, tc:25, url:594691, elites:["Megan Fox", "Llados El Profeta", "Bruno Ojo Vago"] },
+    { id:"santi",  jugador:"Santi", nick:"LordSalas", banda:"Spearhead of God 16", faccion:"Stoßtruppen del Estado Libre de Prusia", ducados:785, gloria:0, tc:14, url:473688, elites:["Federica Goldilocks", "Rasputín", "Sir Ausbich", "Gabriel"] }
   ],
   partidas: [
+    { id:708082, jornada:2, fecha:"2026-12-30", escenario:"Asalto a los suministros", a:"morzan", b:"santi", resultado:"A", verificada:false,
+      pvA:8, pvB:7, bajasA:2, bajasB:3, gestasA:["Victoria o muerte"], gestasB:["Incursión audaz"],
+      titular:"Un solo punto decide el asalto",
+      cronica:"Morzan gana por la mínima, 8 a 7, a unos prusianos que causaron más bajas de las que sufrieron: tres por dos. Los peregrinos entierran a Litus II El Renacido, que esta vez no renace. También cayó Berserk, ya de vuelta en las filas como Mártir Penitente. La monja Megan Fox asciende a élite, y el hallazgo de un caballero caído cierra una jornada de 180 ducados y un punto de gloria." },
     { id:686407, jornada:2, fecha:"2026-12-18", escenario:"Caza de héroes", a:"litus", b:"victor", resultado:"A", verificada:false,
       pvA:24, pvB:18, bajasA:7, bajasB:1, gestasA:["Matar a sus líderes","Tirador certero"], gestasB:[],
       titular:"Siete bajas en la caza de héroes",
@@ -47,7 +51,8 @@ const DATOS = {
     { tipo:"herida", fecha:"2026-12-08", nombre:"El Teniente", banda:"victor", texto:"Cayó en combate frente a los peregrinos de Morzan. Recuperación total, sin cicatrices." },
     { tipo:"ascenso", fecha:"2026-12-18", nombre:"Heraldo de Belcebú", banda:"litus", texto:"Asciende a élite tras la caza de héroes." },
     { tipo:"ascenso", fecha:"2026-12-29", nombre:"Sir Ausbich", banda:"santi", texto:"Infante mecanizado pesado. Figura ya entre los élites." },
-    { tipo:"ascenso", fecha:"2026-12-29", nombre:"Dos Incursores Herejes", banda:"guillem", texto:"Figuran ya entre los élites." }
+    { tipo:"ascenso", fecha:"2026-12-29", nombre:"Dos Incursores Herejes", banda:"guillem", texto:"Figuran ya entre los élites." },
+    { tipo:"ascenso", fecha:"2026-12-30", nombre:"Megan Fox", banda:"morzan", texto:"Monja Estigmática. Asciende a élite tras el asalto a los suministros." }
   ],
 
   /* { partida:686407, jugador:"litus", fecha:"2026-12-29", texto:"…" } */
@@ -55,8 +60,8 @@ const DATOS = {
 
   /* Lo que está en vigor hoy. Se muestra en la última edición; se cambia sin necesidad de sacar un número nuevo. */
   actualidad: {
-    fecha:"2026-12-29", siguiente:"2027-01-14",
-    avisos:[{t:"Se amplía la jornada 2",x:"Hay de plazo hasta el 14 de enero de 2027, día en que comienza la jornada 3."},{t:"Nuevas fechas",x:"A partir de la jornada 3, dos semanas por jornada. La campaña terminaría el 2 de junio."},{t:"Acta sin verificar",x:"Litus contra Victor, del 18 de diciembre, sigue pendiente de verificación en Trench Companion."}]
+    fecha:"2026-12-30", siguiente:"2027-01-14",
+    avisos:[{t:"Se amplía la jornada 2",x:"Hay de plazo hasta el 14 de enero de 2027, día en que comienza la jornada 3."},{t:"Nuevas fechas",x:"A partir de la jornada 3, dos semanas por jornada. La campaña terminaría el 2 de junio."},{t:"Actas sin verificar",x:"Morzan contra Santi y Litus contra Victor están pendientes de verificación en Trench Companion."}]
   },
 
   /* Un número por partida, más el núm. 1 de presentación. */
@@ -83,7 +88,11 @@ const DATOS = {
       titular:"Litus vence a la Brigada Roja y toma el mando de la campaña",
       entradilla:"El Culto del Grial Negro se impone por 24 a 18 en la «Caza de héroes» y deja siete enemigos fuera de combate.",
       pie:"La artillería vuelve a tronar en la segunda jornada.",
-      avisos:[] }
+      avisos:[] },
+    { n:6, fecha:"2026-12-30", jornada:2, umbral:800, grabado:"trinchera", partida:708082,
+      titular:"Morzan gana a Santi por un punto y es el nuevo líder",
+      entradilla:"Los peregrinos de San Cucufate se imponen por 8 a 7 en el asalto a los suministros y desbancan a Litus.",
+      pie:"Los peregrinos aguardan la señal de asalto tras los sacos.", avisos:[] }
   ],
 
   calendario: [
