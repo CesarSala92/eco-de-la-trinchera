@@ -25,6 +25,7 @@ const DATOS = {
     { id:708082, jornada:2, fecha:"2026-12-30", escenario:"Asalto a los suministros", a:"morzan", b:"santi", resultado:"A", verificada:false,
       pvA:8, pvB:7, bajasA:2, bajasB:3, gestasA:["Victoria o muerte"], gestasB:["Incursión audaz"],
       titular:"Un solo punto decide el asalto",
+      pieFoto:"El campo de batalla de Morzan y Santi. Fotografía de nuestro corresponsal.",
       cronica:"Morzan gana por la mínima, 8 a 7, a unos prusianos que causaron más bajas de las que sufrieron: tres por dos. Los peregrinos entierran a Litus II El Renacido, que esta vez no renace. También cayó Berserk, ya de vuelta en las filas como Mártir Penitente. La monja Megan Fox asciende a élite, y el hallazgo de un caballero caído cierra una jornada de 180 ducados y un punto de gloria." },
     { id:686407, jornada:2, fecha:"2026-12-18", escenario:"Caza de héroes", a:"litus", b:"victor", resultado:"A", verificada:false,
       pvA:24, pvB:18, bajasA:7, bajasB:1, gestasA:["Matar a sus líderes","Tirador certero"], gestasB:[],
